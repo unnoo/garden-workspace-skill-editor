@@ -8,18 +8,21 @@
 
 ## 安装
 
-包发布在 **GitHub Packages**，名称是 `@unnoo/garden-workspace-skill-editor`。
+以 GitHub Release 附件的形式分发 tgz，**不需要 registry，也不需要 token**：
 
-```sh
-# 每台机器 / CI 只需一次：把 @unnoo 指向 GitHub Packages
-echo "@unnoo:registry=https://npm.pkg.github.com" >> .npmrc
-
-npm install @unnoo/garden-workspace-skill-editor
+```json
+{
+  "dependencies": {
+    "workspace-editor": "https://github.com/unnoo/garden-workspace-skill-editor/releases/download/v0.1.0/workspace-editor-0.1.0.tgz"
+  }
+}
 ```
 
-> GitHub Packages 即使是公开包也需要认证。本地在 `~/.npmrc` 里配
-> `//npm.pkg.github.com/:_authToken=<token>`（需要 `read:packages` 权限）。
-> CI 里同组织的包可以直接用 `secrets.GITHUB_TOKEN`。
+```sh
+npm install
+```
+
+发新版本：`npm run build`、`npm pack`，把 tgz 传到新 tag 对应的 Release 上，再改上面的 URL。
 
 ## 特性
 

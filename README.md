@@ -10,19 +10,23 @@ An extensible browser editor for virtual file collections.
 
 ## Install
 
-Published to **GitHub Packages** as `@unnoo/garden-workspace-skill-editor`.
+The package is distributed as a tarball attached to a GitHub Release — no registry
+or token needed:
 
-```sh
-# one time per machine / CI: point the @unnoo scope at GitHub Packages
-echo "@unnoo:registry=https://npm.pkg.github.com" >> .npmrc
-
-npm install @unnoo/garden-workspace-skill-editor
+```json
+{
+  "dependencies": {
+    "workspace-editor": "https://github.com/unnoo/garden-workspace-skill-editor/releases/download/v0.1.0/workspace-editor-0.1.0.tgz"
+  }
+}
 ```
 
-> GitHub Packages requires authentication even for public packages. Locally, use a GitHub
-> personal access token with `read:packages` in `~/.npmrc` as
-> `//npm.pkg.github.com/:_authToken=<token>`. In CI, `secrets.GITHUB_TOKEN` works for
-> packages in the same organisation.
+```sh
+npm install
+```
+
+To cut a new version: `npm run build`, `npm pack`, then upload the tarball to the
+release for the new tag and update the URL above.
 
 ## Features
 

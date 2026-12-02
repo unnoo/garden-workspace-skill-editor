@@ -1,5 +1,5 @@
 {
-  "name": "@unnoo/garden-workspace-skill-editor",
+  "name": "workspace-editor",
   "version": "0.1.0",
   "description": "An extensible browser workspace editor for virtual file collections.",
   "keywords": [
@@ -82,10 +82,6 @@
   },
   "engines": {
     "node": ">=20"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "public"
   },
   "dependencies": {
     "@codemirror/lang-css": "^6.3.1",
