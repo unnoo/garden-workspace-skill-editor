@@ -8,6 +8,22 @@
 
 An extensible browser editor for virtual file collections.
 
+## Install
+
+Published to **GitHub Packages** as `@unnoo/garden-workspace-skill-editor`.
+
+```sh
+# one time per machine / CI: point the @unnoo scope at GitHub Packages
+echo "@unnoo:registry=https://npm.pkg.github.com" >> .npmrc
+
+npm install @unnoo/garden-workspace-skill-editor
+```
+
+> GitHub Packages requires authentication even for public packages. Locally, use a GitHub
+> personal access token with `read:packages` in `~/.npmrc` as
+> `//npm.pkg.github.com/:_authToken=<token>`. In CI, `secrets.GITHUB_TOKEN` works for
+> packages in the same organisation.
+
 ## Features
 
 - Hierarchical file explorer with create, delete, rename, drag-and-drop moves and context menus
@@ -26,7 +42,7 @@ An extensible browser editor for virtual file collections.
 ## Install
 
 ```bash
-npm install workspace-editor
+npm install @unnoo/garden-workspace-skill-editor
 ```
 
 Node.js 20 or newer and React 18 or newer are required.
@@ -41,8 +57,8 @@ import {
   WorkspaceEditor,
   createWorkspaceSnapshot,
   type WorkspaceSnapshot,
-} from 'workspace-editor';
-import 'workspace-editor/style.css';
+} from '@unnoo/garden-workspace-skill-editor';
+import '@unnoo/garden-workspace-skill-editor/style.css';
 
 const initialValue = createWorkspaceSnapshot({
   '/README.md': {
@@ -151,7 +167,7 @@ The editor compares `value` with `baseline`:
 Use `WorkspaceWorkbench` when a host adapter should own loading and saving. The revision selector is hidden by default:
 
 ```tsx
-import { WorkspaceWorkbench } from 'workspace-editor';
+import { WorkspaceWorkbench } from '@unnoo/garden-workspace-skill-editor';
 
 <WorkspaceWorkbench
   adapter={{
@@ -225,7 +241,7 @@ const archive = await zipWorkspaceCodec.encode(snapshot);
 Styles are framework-independent and should be imported explicitly:
 
 ```ts
-import 'workspace-editor/style.css';
+import '@unnoo/garden-workspace-skill-editor/style.css';
 ```
 
 Selectors use the `workspace-editor` namespace and do not reset host `body`, buttons or inputs. Theme variables are scoped to the editor root; the detached Portal menu receives the same variables locally.

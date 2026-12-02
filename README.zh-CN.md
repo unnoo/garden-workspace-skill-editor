@@ -6,6 +6,21 @@
 
 一个可扩展的浏览器端虚拟文件工作区编辑器。
 
+## 安装
+
+包发布在 **GitHub Packages**，名称是 `@unnoo/garden-workspace-skill-editor`。
+
+```sh
+# 每台机器 / CI 只需一次：把 @unnoo 指向 GitHub Packages
+echo "@unnoo:registry=https://npm.pkg.github.com" >> .npmrc
+
+npm install @unnoo/garden-workspace-skill-editor
+```
+
+> GitHub Packages 即使是公开包也需要认证。本地在 `~/.npmrc` 里配
+> `//npm.pkg.github.com/:_authToken=<token>`（需要 `read:packages` 权限）。
+> CI 里同组织的包可以直接用 `secrets.GITHUB_TOKEN`。
+
 ## 特性
 
 - 树形文件浏览器：创建、删除、重命名、拖拽移动和右键菜单
@@ -24,7 +39,7 @@
 ## 安装
 
 ```bash
-npm install workspace-editor
+npm install @unnoo/garden-workspace-skill-editor
 ```
 
 要求 Node.js 20 或更高版本，宿主需要 React 18 或更高版本。
@@ -39,8 +54,8 @@ import {
   createWorkspaceSnapshot,
   WorkspaceEditor,
   type WorkspaceSnapshot,
-} from 'workspace-editor';
-import 'workspace-editor/style.css';
+} from '@unnoo/garden-workspace-skill-editor';
+import '@unnoo/garden-workspace-skill-editor/style.css';
 
 const initialValue = createWorkspaceSnapshot({
   '/README.md': {
@@ -149,7 +164,7 @@ const [baseline, setBaseline] = useState(initialValue);
 需要由适配器负责加载和保存时使用 `WorkspaceWorkbench`。版本选择器默认隐藏：
 
 ```tsx
-import { WorkspaceWorkbench } from 'workspace-editor';
+import { WorkspaceWorkbench } from '@unnoo/garden-workspace-skill-editor';
 
 <WorkspaceWorkbench
   adapter={{
@@ -223,7 +238,7 @@ const archive = await zipWorkspaceCodec.encode(snapshot);
 组件样式不依赖 UI 组件库，使用时显式引入：
 
 ```ts
-import 'workspace-editor/style.css';
+import '@unnoo/garden-workspace-skill-editor/style.css';
 ```
 
 样式使用 `workspace-editor` 命名空间，不会重置宿主页面的 `body`、按钮或输入框。主题变量只挂在编辑器根节点上，脱离 DOM 的 Portal 菜单会在自身节点上使用同一组变量，因此不会污染宿主的 `:root`。
